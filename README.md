@@ -147,19 +147,19 @@ streamlit run app.py
 
 ## Home Screen
 
-(Add screenshot here)
+![alt text](image.png)
 
 ---
 
 ## Chat Response
 
-(Add screenshot here)
+![alt text](image-1.png)
 
 ---
 
 ## Code Generation Example
 
-(Add screenshot here)
+![alt text](image-2.png)
 
 ---
 
