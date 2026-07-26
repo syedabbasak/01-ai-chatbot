@@ -2,6 +2,9 @@
 
 A production-ready AI chatbot built with **Python**, **Streamlit**, and **Groq's OpenAI-compatible API**. This project demonstrates how to build a modular AI application by separating the user interface, configuration, and LLM communication layers.
 
+## 🌐 Live Demo
+
+https://syedabbasak-ai-chatbot.streamlit.app
 ---
 
 # 📌 Project Overview
