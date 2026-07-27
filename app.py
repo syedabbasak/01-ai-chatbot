@@ -13,20 +13,59 @@ st.title("🤖 AI Chatbot")
 
 st.write("Ask me anything!")
 
-user_input = st.text_input("Enter your question:")
+# -------------------------
+# Initialize conversation
+# -------------------------
 
-if st.button("Generate Response"):
+if "messages" not in st.session_state:
+    st.session_state.messages = []
 
-    if user_input.strip():
+# -------------------------
+# Display previous messages
+# -------------------------
+
+for message in st.session_state.messages:
+
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
+
+# -------------------------
+# User Input
+# -------------------------
+
+user_prompt = st.chat_input("Type your message...")
+
+if user_prompt:
+
+    # Store user message
+
+    st.session_state.messages.append(
+        {
+            "role": "user",
+            "content": user_prompt
+        }
+    )
+
+    # Show user message
+
+    with st.chat_message("user"):
+        st.markdown(user_prompt)
+
+    # Generate AI response
+
+    with st.chat_message("assistant"):
 
         with st.spinner("Thinking..."):
 
-            answer = get_response(user_input)
+            answer = get_response(st.session_state.messages)
 
-        st.success("Response")
+        st.markdown(answer)
 
-        st.write(answer)
+    # Store assistant response
 
-    else:
-
-        st.warning("Please enter a question.")
+    st.session_state.messages.append(
+        {
+            "role": "assistant",
+            "content": answer
+        }
+    )
